@@ -1,0 +1,26 @@
+export type TransactionType = 'income' | 'expense';
+
+export interface Transaction {
+  id: string;
+  user_id: string;
+  type: TransactionType;
+  amount: number;
+  category: string;
+  note: string | null;
+  date: string;
+  created_at: string;
+}
+
+export interface CreateTransactionInput {
+  type: TransactionType;
+  amount: number;
+  category: string;
+  note?: string;
+  date?: string;
+}
+
+export interface MonthlySummary {
+  income: number;
+  expenses: number;
+  balance: number;
+}
